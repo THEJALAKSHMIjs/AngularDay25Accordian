@@ -1,0 +1,34 @@
+<div class="accordion">
+
+  <div *ngFor="let item of accordionItems; let i = index"
+       class="accordion-item">
+
+    <button
+      class="accordion-button"
+      [id]="'accordion-btn-' + i"
+      role="button"
+      [attr.aria-expanded]="item.expanded"
+      [attr.aria-controls]="item.id"
+      (click)="toggle(i)"
+      (keydown)="onKeydown($event, i)">
+
+      {{ item.title }}
+
+      <span class="sr-only">
+        {{ item.expanded ? 'Expanded' : 'Collapsed' }}
+      </span>
+    </button>
+
+    <div
+      class="accordion-panel"
+      [id]="item.id"
+      role="region"
+      *ngIf="item.expanded">
+
+      {{ item.content }}
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { AccordionComponent } from './components/accordion/accordion.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  imports: [AccordionComponent],
+  template: `
+    <h1 style="text-align:center">Accordion in Angular</h1>
+    <app-accordion></app-accordion>
+  `
 })
-export class AppComponent {
-  title = 'AngularDay25Accordian';
-}
+export class AppComponent {}
